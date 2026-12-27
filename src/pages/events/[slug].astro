@@ -19,7 +19,7 @@ interface Props {
 
 const { event } = Astro.props;
 const allEvents = await getDynamicEvents();
-const otherEvents = allEvents.filter((e) => e.slug !== event.slug);
+const otherEvents = allEvents.filter((e) => e.slug !== event.slug && !e.isPast);
 const googleCalUrl = generateGoogleCalendarUrl(event);
 const dynamicIcsUrl = `/events/${event.slug}.ics`;
 
@@ -59,7 +59,7 @@ const jsonLd = {
   image: [new URL(shareImage ?? '/images/og/default.png', Astro.site).href],
   organizer: organization,
   isAccessibleForFree: isFree,
-  ...(isFree && {
+  ...(isFree && !event.isPast && {
     offers: {
       '@type': 'Offer',
       price: 0,
@@ -124,6 +124,7 @@ const faqLd = {
                 <span>🎃 HACKTOBERFEST 2026 SPECIAL</span>
               </span>
             )}
+            {event.isPast && <span class="track-tag-pill">PAST EVENT</span>}
             <span class="track-tag-pill">{event.trackTag}</span>
             <span class="venue-type-pill venue-{event.venueType}">
               {event.venueType === 'outdoor' && '🌿 Open-Air Park'}
@@ -180,6 +181,7 @@ const faqLd = {
           </div>
 
           <!-- Live Countdown Timer Banner -->
+          {!event.isPast && (
           <div class="event-countdown-banner" data-start-iso={event.startDateIso} data-end-iso={event.endDateIso}>
             <div class="countdown-header-line">
               <div class="countdown-badge-title">
@@ -216,9 +218,11 @@ const faqLd = {
               <span>EVENT IS LIVE NOW &bull; JOIN TELEGRAM STREAM OR ON-SITE!</span>
             </div>
           </div>
+          )}
 
           <!-- Hero Action Buttons -->
           <div class="hero-actions-row">
+            {!event.isPast && <>
             <a
               href={event.registrationUrl}
               target="_blank"
@@ -261,6 +265,7 @@ const faqLd = {
               </svg>
               <span>Google Calendar</span>
             </a>
+            </>}
 
             <button
               type="button"
@@ -554,6 +559,7 @@ const faqLd = {
               </div>
 
               <!-- Sidebar Countdown Box -->
+              {!event.isPast && <>
               <div class="sidebar-timer-badge" data-start-iso={event.startDateIso} data-end-iso={event.endDateIso}>
                 <div class="sidebar-timer-top">
                   <span class="sidebar-timer-pulse"></span>
@@ -611,6 +617,7 @@ const faqLd = {
                   </a>
                 </div>
               </div>
+              </>}
 
               <div class="sidebar-guarantee-note">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

@@ -31,7 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
 ## Events
 
 ${events
-  .map((e) => `- [${e.title}](${url(`/events/${e.slug}/`)}): ${dhakaTime(e.startDateIso)}, ${e.venueName}. ${e.cost}. ${e.description}`)
+  .map((e) => `- [${e.title}](${url(`/events/${e.slug}/`)}): ${dhakaTime(e.startDateIso)}, ${e.venueName}. ${e.isPast ? 'Past event' : e.cost}. ${e.description}`)
   .join('\n')}
 
 ## Programs

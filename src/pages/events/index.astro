@@ -3,7 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import { getDynamicEvents } from '../../data/events';
 import HowToCreateEvent from '../../components/HowToCreateEvent.astro';
 
-const events = await getDynamicEvents();
+// Past events go last; the order is otherwise unchanged
+const events = (await getDynamicEvents()).sort((a, b) => Number(a.isPast ?? false) - Number(b.isPast ?? false));
 ---
 
 <Layout
@@ -92,12 +93,12 @@ const events = await getDynamicEvents();
               <div class="card-body">
                 <div class="card-meta-top-row">
                   <div class="card-track-tag">{evt.trackTag}</div>
-                  <div class="card-countdown-ticker" data-start-iso={evt.startDateIso} data-end-iso={evt.endDateIso}>
+                  <div class="card-countdown-ticker" data-start-iso={evt.isPast ? undefined : evt.startDateIso} data-end-iso={evt.endDateIso}>
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <circle cx="12" cy="12" r="10"></circle>
                       <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    <span data-card-countdown>Calculating...</span>
+                    <span data-card-countdown>{evt.isPast ? 'Past event' : 'Calculating...'}</span>
                   </div>
                 </div>
 
@@ -125,6 +126,7 @@ const events = await getDynamicEvents();
                     </svg>
                   </a>
 
+                  {!evt.isPast && (
                   <div class="card-extra-links">
                     <a
                       href={`/events/${evt.slug}.ics`}
@@ -154,6 +156,7 @@ const events = await getDynamicEvents();
                       </svg>
                     </a>
                   </div>
+                  )}
                 </div>
               </div>
             </article>

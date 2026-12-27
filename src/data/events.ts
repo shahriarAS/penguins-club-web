@@ -41,6 +41,7 @@ export interface CommunityEvent {
   speakers: EventSpeaker[];
   faqs: EventFaq[];
   isSuper?: boolean;
+  isPast?: boolean; // set by the `past event` label on the GitHub issue
   superBadge?: string;
   theme: 'grass' | 'hacktoberfest' | 'linux' | 'git' | 'selfhost';
   calTitle: string;

@@ -25,6 +25,8 @@ export interface GitHubIssue {
 const GITHUB_REPO = 'the-penguins-club/events';
 // Only maintainers can add labels, so this is the approval step. Keep it out of the issue templates.
 const APPROVED_LABEL = 'approved';
+// Marks an event that is over: it stays on /events but drops the countdown and Register buttons.
+const PAST_LABEL = 'past event';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/issues?state=all&labels=${APPROVED_LABEL}&per_page=100`;
 
 /**
@@ -369,6 +371,7 @@ export function parseEventIssue(issue: GitHubIssue): CommunityEvent | null {
     speakers,
     faqs,
     isSuper,
+    isPast: hasLabel(issue, PAST_LABEL),
     superBadge,
     theme,
     calTitle: title,

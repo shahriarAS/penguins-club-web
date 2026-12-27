@@ -4,7 +4,7 @@
 import { getDynamicEvents } from '../data/events';
 import HowToCreateEvent from './HowToCreateEvent.astro';
 
-const events = await getDynamicEvents();
+const events = (await getDynamicEvents()).filter((e) => !e.isPast);
 
 const featuredEvent = events.find((e) => e.isSuper) || events[0];
 
